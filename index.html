@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrinkMais Brinquedos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="assets/images/logo.jpg" type="image/x-icon">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container">
+    <a href="#inicio" class="nav-logo">
+      <div class="nav-logo-img">
+        <img src="assets/images/logo.jpg" alt="logo">
+      </div>
+      <div>
+        <div class="nav-logo-text">Brink<span>Mais</span></div>
+        <div class="nav-logo-sub">Brinquedos</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#info">Onde estamos</a>
+    </div>
+
+    <a href="https://wa.me/5581999560205" target="_blank" class="nav-whatsapp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+      Fale conosco
+    </a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="#catalogo" onclick="closeMenu()">Catálogo</a>
+  <a href="#info"     onclick="closeMenu()">Onde estamos</a>
+  <a href="https://wa.me/5581999560205" target="_blank" onclick="closeMenu()">WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Shopping Difusora — 2º Piso</div>
+      <h1>O mundo do <span>brincar</span> está aqui!</h1>
+      <p class="hero-sub">Brinquedos para todas as idades, dos bebezinhos aos maiores. Venha nos visitar no Shopping Difusora em Caruaru!</p>
+      <div class="hero-btns">
+        <a href="#catalogo" class="btn-amarelo">Ver catálogo</a>
+        <a href="https://wa.me/5581999560205" target="_blank" class="btn-branco">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="hero-photo-placeholder">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Foto da loja
+      </div>
+      <!-- <img src="loja.jpg" alt="BrinkMais"> -->
+    </div>
+  </div>
+</section>
+
+<!-- FILTRO DE CATEGORIAS -->
+<div class="categorias-wrap" id="categorias">
+  <div class="container">
+    <button class="cat-btn active" data-filter="todos">
+      <span class="cat-dot" style="background:#5cb82e"></span> Todos
+    </button>
+    <button class="cat-btn" data-filter="bebes">
+      <span class="cat-dot" style="background:#f57c00"></span> Bebês
+    </button>
+    <button class="cat-btn" data-filter="educativos">
+      <span class="cat-dot" style="background:#2a6abf"></span> Educativos
+    </button>
+    <button class="cat-btn" data-filter="acao">
+      <span class="cat-dot" style="background:#e82c2c"></span> Ação & Aventura
+    </button>
+    <button class="cat-btn" data-filter="jogos">
+      <span class="cat-dot" style="background:#7b2fbf"></span> Jogos & Puzzles
+    </button>
+    <button class="cat-btn" data-filter="externos">
+      <span class="cat-dot" style="background:#5cb82e"></span> Ao Ar Livre
+    </button>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section id="catalogo" class="catalogo">
+  <div class="container">
+    <div class="catalogo-header">
+      <h2>Nosso Catálogo</h2>
+      <p>Clique em uma categoria para filtrar os produtos</p>
+    </div>
+
+    <div class="produtos-grid" id="produtosGrid">
+
+      <!-- BEBÊS -->
+      <div class="produto-card" data-cat="bebes">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <!-- <img src="produto1.jpg" alt=""> -->
+          <div class="produto-cat-badge" style="background:#fff3e0;color:#e65100;">Bebês</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Mobile Musical</div>
+          <div class="produto-desc">Mobile colorido com melodias suaves para estimular os sentidos do bebê.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>89,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Mobile Musical." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="bebes">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#fff3e0;color:#e65100;">Bebês</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Chocalho Colorido</div>
+          <div class="produto-desc">Chocalho seguro e leve, ideal para bebês a partir de 3 meses.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>34,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Chocalho Colorido." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATIVOS -->
+      <div class="produto-card" data-cat="educativos">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#e8f0fb;color:#1a4a9e;">Educativo</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Blocos de Montar</div>
+          <div class="produto-desc">Set com 80 peças coloridas para desenvolver a criatividade e coordenação motora.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>79,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse nos Blocos de Montar." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="educativos">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#e8f0fb;color:#1a4a9e;">Educativo</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Kit Massa de Modelar</div>
+          <div class="produto-desc">12 cores vibrantes, segura e não tóxica. Estimula a imaginação e a destreza manual.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>44,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Kit Massa de Modelar." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AÇÃO -->
+      <div class="produto-card" data-cat="acao">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#fde8e8;color:#b71c1c;">Ação</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Carrinho de Corrida</div>
+          <div class="produto-desc">Carrinho com fricção, design moderno e cores vibrantes. Para crianças acima de 3 anos.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>29,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Carrinho de Corrida." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="acao">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#fde8e8;color:#b71c1c;">Ação</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Boneco Articulado</div>
+          <div class="produto-desc">Boneco super-herói com 12 pontos de articulação e acessórios inclusos.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>59,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Boneco Articulado." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOGOS -->
+      <div class="produto-card" data-cat="jogos">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#f0e8fb;color:#4a1a8e;">Jogos</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Quebra-Cabeça 100pç</div>
+          <div class="produto-desc">Ilustrações divertidas e coloridas. Ideal para crianças de 5 a 8 anos.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>39,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Quebra-Cabeça 100 peças." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="jogos">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#f0e8fb;color:#4a1a8e;">Jogos</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Jogo da Memória</div>
+          <div class="produto-desc">48 pares com ilustrações de animais fofos. Para toda a família!</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>27,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse no Jogo da Memória." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AO AR LIVRE -->
+      <div class="produto-card" data-cat="externos">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#e8f7dc;color:#2d6a0a;">Ao Ar Livre</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Bola de Futebol</div>
+          <div class="produto-desc">Bola oficial tamanho 4, material resistente e ideal para a criançada jogar.</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>49,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse na Bola de Futebol." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="externos">
+        <div class="produto-foto">
+          <div class="produto-foto-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Foto do produto
+          </div>
+          <div class="produto-cat-badge" style="background:#e8f7dc;color:#2d6a0a;">Ao Ar Livre</div>
+        </div>
+        <div class="produto-body">
+          <div class="produto-nome">Pipa Colorida</div>
+          <div class="produto-desc">Pipa resistente ao vento com linha de 100m incluída. Diversão garantida!</div>
+          <div class="produto-footer">
+            <div class="produto-preco"><sup>R$</sup>19,90</div>
+            <a href="https://wa.me/5581999560205?text=Olá! Tenho interesse na Pipa Colorida." target="_blank" class="produto-wa">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /produtos-grid -->
+  </div>
+</section>
+
+<!-- INFO / CONTATO -->
+<section id="info" class="info-section">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-text">
+        <h2>Venha nos visitar!</h2>
+        <p>Estamos no coração de Caruaru, no Shopping Difusora. Venha conhecer pessoalmente nossa loja e encontrar o brinquedo perfeito para a criança da sua vida.</p>
+        <a href="https://wa.me/5581999560205" target="_blank" class="info-wa-btn">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.121 1.532 5.857L.057 23.5l5.784-1.517A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.359-.214-3.733.979 1.004-3.648-.232-.375A9.818 9.818 0 1 1 12 21.818z"/></svg>
+          (81) 99956-0205
+        </a>
+      </div>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="info-card-label">Endereço</div>
+            <div class="info-card-text">Shopping Difusora, 2º Piso<br>Av. Agamenon Magalhães, 444<br>Maurício de Nassau, Caruaru – PE</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="info-card-label">Horário de funcionamento</div>
+            <div class="horarios-grid">
+              <div class="horario-row"><span>Seg–Sex</span><span>10h–22h</span></div>
+              <div class="horario-row"><span>Sábado</span><span>10h–21h</span></div>
+              <div class="horario-row"><span>Domingo</span><span>11h–20h</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-brand">BrinkMais Brinquedos</div>
+    <div class="footer-copy">© 2025 BrinkMais. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+  document.addEventListener('click', e => {
+    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMenu();
+  });
+
+  // Filtro de categorias
+  const catBtns = document.querySelectorAll('.cat-btn');
+  const cards   = document.querySelectorAll('.produto-card');
+
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'todos' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
